@@ -444,14 +444,15 @@ footer{
   <h2 class="section-title">Current listings &amp; recent sales</h2>
   <p class="section-sub">Updated as properties become available. Contact me for full details on any listing.</p>
   <div class="filter-row">
-    <button class="ftab active">All</button>
-    <button class="ftab">Active</button>
-    <button class="ftab">Recent Sales</button>
+    <button class="ftab active" data-filter="all">All</button>
+    <button class="ftab" data-filter="active">Active</button>
+    <button class="ftab" data-filter="rent">For Rent</button>
+    <button class="ftab" data-filter="sold">Recent Sales</button>
   </div>
   <div class="props-grid">
 
     <!-- SABAL LAKE LISTING -->
-    <div class="pcard">
+    <div class="pcard" data-status="sold">
       <div class="pcard-slider" id="slider-sabal">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/sabal-01.jpg" class="active" alt="Building exterior with palm trees and walkway">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/sabal-02.jpg" alt="Unit entrance 19209">
@@ -472,22 +473,20 @@ footer{
         <button class="slider-btn slider-prev" onclick="slidePhoto('sabal',-1)">&#8249;</button>
         <button class="slider-btn slider-next" onclick="slidePhoto('sabal',1)">&#8250;</button>
         <span class="slider-counter" id="counter-sabal">1 / 16</span>
-        <div class="slider-status"><span class="pstatus ps-active">Active Listing</span></div>
+        <div class="slider-status"><span class="pstatus ps-sold">Sold · Jul 2026</span></div>
       </div>
       <div class="pcard-body">
-        <div class="pcard-price">$389,000</div>
+        <div class="pcard-price">$320,000</div>
         <p class="pcard-address">19209 Sabal Lake Dr, Boca Raton FL 33434 · Boca West Country Club</p>
         <div class="pcard-specs">
           <span class="pspec">2–3 bd</span><span class="pspec">3 ba</span><span class="pspec">1,879 sq ft</span><span class="pspec">Waterfront</span>
         </div>
-        <p class="pcard-desc">Blank canvas townhouse on the 2nd floor with wrap-around screened porch overlooking the lake and golf course. Sold as-is — full renovation potential inside one of Boca's most prestigious country clubs. 4 championship golf courses, resort-style amenities. Membership required ($150K + $10K capital contribution).</p>
-        <div class="pcard-cta-row">
-          <a href="https://wa.me/15619215752" class="pcard-cta">Request Showing →</a>
-        </div>
+        <p class="pcard-desc">Closed July 2026. Blank canvas townhouse with wrap-around screened porch overlooking the lake and golf course — sold as-is inside one of Boca's most prestigious country clubs, full renovation potential for the buyer.</p>
+        <span class="pcard-cta closed">Closed ✓</span>
       </div>
     </div>
 
-    <div class="pcard">
+    <div class="pcard" data-status="sold">
       <div class="pcard-slider" id="slider-deerfield">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/deerfield-01.jpg" class="active" alt="Front exterior with palm trees and driveway">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/deerfield-02.jpg" alt="Open living room and kitchen with island and stools">
@@ -502,19 +501,19 @@ footer{
         <button class="slider-btn slider-prev" onclick="slidePhoto('deerfield',-1)">&#8249;</button>
         <button class="slider-btn slider-next" onclick="slidePhoto('deerfield',1)">&#8250;</button>
         <span class="slider-counter" id="counter-deerfield">1 / 10</span>
-        <div class="slider-status"><span class="pstatus ps-active">Active Listing</span></div>
+        <div class="slider-status"><span class="pstatus ps-sold">Sold · Aug 2026</span></div>
       </div>
       <div class="pcard-body">
-        <div class="pcard-price">$589,000</div>
+        <div class="pcard-price">$525,000</div>
         <p class="pcard-address">1029 SE 14th St, Deerfield Beach FL 33441</p>
         <div class="pcard-specs">
           <span class="pspec">2 bd</span><span class="pspec">1 ba</span><span class="pspec">1,145 sq ft</span>
         </div>
-        <p class="pcard-desc">Single family home in Deerfield Beach. MLS #B26017868. Built 1959. Contact me for showing.</p>
-        <a href="https://wa.me/15619215752" class="pcard-cta">Request Showing →</a>
+        <p class="pcard-desc">Closed August 2026. Single family home in Deerfield Beach. MLS #B26017868. Built 1959.</p>
+        <span class="pcard-cta closed">Closed ✓</span>
       </div>
     </div>
-    <div class="pcard">
+    <div class="pcard" data-status="sold">
       <div class="pcard-slider" id="slider-clearecho">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clearecho-01.jpg" class="active" alt="Townhouse front exterior">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clearecho-02.jpg" alt="Living room and kitchen with breakfast bar">
@@ -537,7 +536,7 @@ footer{
         <span class="pcard-cta closed">Closed ✓</span>
       </div>
     </div>
-    <div class="pcard">
+    <div class="pcard" data-status="sold">
       <div class="pcard-slider" id="slider-foxhollow">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/foxhollow-01.jpg" class="active" alt="Townhouse entrance with palm trees and Spanish tile roof">
         <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/foxhollow-02.jpg" alt="Empty living room with marble floor and staircase">
@@ -556,7 +555,7 @@ footer{
         <span class="pcard-cta closed">Closed ✓</span>
       </div>
     </div>
-    <div class="pcard">
+    <div class="pcard" data-status="sold">
       <div class="pcard-img">
         NW 25th Court · Sunrise
         <div class="pcard-img-inner">
@@ -574,21 +573,67 @@ footer{
         <span class="pcard-cta closed">Closed ✓</span>
       </div>
     </div>
-    <div class="pcard">
+    <div class="pcard" data-status="sold">
       <div class="pcard-img">
-        Golf views · Broken Sound
+        Lakefront · Town Place
         <div class="pcard-img-inner">
-          <span class="pstatus ps-rental">Seasonal Rental</span>
-          <span class="pcard-img-counter">1/3</span>
+          <span class="pstatus ps-sold">Sold · Jul 2026</span>
         </div>
       </div>
       <div class="pcard-body">
+        <div class="pcard-price">$367,000</div>
+        <p class="pcard-address">5650 Fox Hollow Dr, Unit A, Boca Raton FL 33486 · Town Place</p>
+        <div class="pcard-specs">
+          <span class="pspec">2 bd</span><span class="pspec">2 ba</span><span class="pspec">1,108 sq ft</span>
+        </div>
+        <p class="pcard-desc">Closed July 2026. First-floor lakefront condo in gated Town Place, fully renovated — new kitchen, appliances, AC, flooring and bathrooms. Wraparound patio with lake views.</p>
+        <span class="pcard-cta closed">Closed ✓</span>
+      </div>
+    </div>
+    <div class="pcard" data-status="sold">
+      <div class="pcard-img">
+        Villa · Boca Raton
+        <div class="pcard-img-inner">
+          <span class="pstatus ps-sold">Sold · Jul 2026</span>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-price">$390,000</div>
+        <p class="pcard-address">21566 Coronado Ave, Boca Raton FL 33433</p>
+        <div class="pcard-specs">
+          <span class="pspec">2 bd</span><span class="pspec">2 ba</span><span class="pspec">1,176 sq ft</span>
+        </div>
+        <p class="pcard-desc">Closed July 2026. Villa with attached garage and private front porch, vaulted ceilings, split-bedroom layout, and a primary suite with walk-in closet. Screened back porch overlooking a fenced yard.</p>
+        <span class="pcard-cta closed">Closed ✓</span>
+      </div>
+    </div>
+    <div class="pcard" data-status="rent">
+      <div class="pcard-slider" id="slider-clubside">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-01.jpg" class="active" alt="Building exterior with red tile roof and palm trees">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-02.jpg" alt="Living room with sectional sofa and colorful art">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-03.jpg" alt="Living room with view to screened terrace">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-04.jpg" alt="Updated kitchen with marble-look counters">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-05.jpg" alt="Primary bedroom with wood sleigh bed">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-06.jpg" alt="Primary bathroom with jacuzzi tub and double vanity">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-07.jpg" alt="Guest bedroom with two twin beds and colorful art">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-08.jpg" alt="Guest bedroom with two twin beds and patio access">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-09.jpg" alt="Guest bathroom with glass shower">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-10.jpg" alt="Half bathroom">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-11.jpg" alt="Screened terrace with golf course view">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-12.jpg" alt="Screened terrace seating area">
+        <img src="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/clubside-13.jpg" alt="Exterior view of the screened terrace and lawn">
+        <button class="slider-btn slider-prev" onclick="slidePhoto('clubside',-1)">&#8249;</button>
+        <button class="slider-btn slider-next" onclick="slidePhoto('clubside',1)">&#8250;</button>
+        <span class="slider-counter" id="counter-clubside">1 / 13</span>
+        <div class="slider-status"><span class="pstatus ps-rental">Seasonal Rental</span></div>
+      </div>
+      <div class="pcard-body">
         <div class="pcard-price">$10,000 <span style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.4);">/ mo</span></div>
-        <p class="pcard-address">2431 NW 59th St #404, Boca Raton FL 33496</p>
+        <p class="pcard-address">2431 NW 59th St #404, Boca Raton FL 33496 · Broken Sound</p>
         <div class="pcard-specs">
           <span class="pspec">3 bd</span><span class="pspec">2.5 ba</span><span class="pspec">1,957 sq ft</span>
         </div>
-        <p class="pcard-desc">Stunning ground floor condo in Broken Sound. Golf views, screened terrace, fully equipped. No membership required.</p>
+        <p class="pcard-desc">Ground-floor condo in gated Broken Sound with breathtaking golf course views from the screened terrace. Fully updated kitchen, steps to the community pool. Available for seasonal or annual rental — no club membership required.</p>
         <a href="https://wa.me/15619215752" class="pcard-cta">Inquire →</a>
       </div>
     </div>
@@ -731,6 +776,10 @@ document.querySelectorAll('.ftab').forEach(t=>{
   t.addEventListener('click',()=>{
     document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active'));
     t.classList.add('active');
+    const filter = t.dataset.filter;
+    document.querySelectorAll('.pcard').forEach(card=>{
+      card.style.display = (filter==='all' || card.dataset.status===filter) ? '' : 'none';
+    });
   });
 });
 
