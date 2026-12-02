@@ -164,7 +164,7 @@ const rng=(a,b)=>Math.round(a)==Math.round(b)?money(a):money(a)+" – "+money(b)
 const CUSTOM={md:"buyer",br:"buyer",pb:"seller"};
 const COLORS=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
 function fillMonths(){const m=$("month"),cur=m.value||"2";m.innerHTML=T[lang].months.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join("");m.value=cur}
-function applyLang(){const t=T[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(t[k])el.textContent=t[k]});$("t-title").textContent=t.title;$("t-lede").textContent=t.lede;$("s-buy").textContent=t.buyBtn;$("s-sell").textContent=t.sellBtn;$("l-en").setAttribute("aria-pressed",lang=="en");$("l-es").setAttribute("aria-pressed",lang=="es");fillMonths();calc()}
+function applyLang(){const t=T[lang];try{localStorage.setItem("lang",lang)}catch(e){}document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(t[k])el.textContent=t[k]});$("t-title").textContent=t.title;$("t-lede").textContent=t.lede;$("s-buy").textContent=t.buyBtn;$("s-sell").textContent=t.sellBtn;$("l-en").setAttribute("aria-pressed",lang=="en");$("l-es").setAttribute("aria-pressed",lang=="es");fillMonths();calc()}
 function calc(){
  const t=T[lang],P=num("price"),cty=$("county").value,ty=$("ptype").value,hoa=$("hoa").value=="1",tp=$("titlepay").value;
  document.querySelector('label[for=price]').textContent=side=="buy"?t.price:t.sprice;
@@ -209,7 +209,7 @@ $("county").onchange=()=>{$("titlepay").value=CUSTOM[$("county").value];calc()};
 document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));
 document.querySelectorAll("input[inputmode=numeric]").forEach(el=>el.addEventListener("blur",()=>{const v=num(el.id);el.value=v?v.toLocaleString("en-US"):""}));
 $("reset").onclick=()=>{for(const k in DEF)$(k).value=DEF[k];$("county").value="br";$("ptype").value="sf";$("hoa").value="1";$("titlepay").value="buyer";$("month").value="2";calc()};
-fillMonths();$("month").value="2";applyLang();
+fillMonths();$("month").value="2";try{const sl=localStorage.getItem("lang");if(sl==="es"||sl==="en")lang=sl;}catch(e){}applyLang();
 }
 </script>
 
