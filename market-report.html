@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tri-County Market Report</title>
+<meta name="description" content="South Florida market report: October 2026 home sales, prices and inventory in Miami-Dade, Broward and Palm Beach, plus mortgage rate news.">
+<meta property="og:title" content="Tri-County Market Report">
+<meta property="og:description" content="South Florida market report: October 2026 home sales, prices and inventory in Miami-Dade, Broward and Palm Beach, plus mortgage rate news.">
+<meta property="og:image" content="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/mariana-profile.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%232D6A5A%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia,serif%27 font-size=%2728%27 fill=%27%23F2EDE4%27 text-anchor=%27middle%27%3EMC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a market brief for buyers, sellers and investors, in Mari's own site style
+   IDEA a printed broker market letter: verdict first, then the numbers by county
+   PICTURE months-of-supply scale per county and property type, shaded seller / balanced / buyer zones
+   COLOUR cream ground, near-black ink, teal leading, gold accent (the site's own palette)
+   TYPE Playfair Display + Jost (the site's fonts)
+   LAYOUT laptop: title + rate figures across the top, the supply scale full width below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F2EDE4,#151a18);--panel:light-dark(#fbf8f2,#1d2421);--ink:light-dark(#1C1C1A,#eeeae2);--mute:light-dark(#5b5a54,#a9a79f);--teal:light-dark(#2D6A5A,#6fb7a2);--teal2:light-dark(#3B7A68,#4f9a85);--gold:light-dark(#A08840,#d2b866);--rule:light-dark(#d9d1c3,#33403b);--z1:light-dark(#d7e8e2,#20352f);--z2:light-dark(#ece4cf,#33301f);--z3:light-dark(#efdcd6,#3a2623);--up:light-dark(#2D6A5A,#6fb7a2);--down:light-dark(#a3412e,#e08a76)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:.5em}
+h3{font-size:20px;margin-bottom:.4em}
+p{margin:.6em 0;max-width:68ch}
+.lede{font-size:18px;color:var(--mute);max-width:60ch}
+.by{font-size:14px;color:var(--mute);margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.rate{background:var(--panel);padding:16px 18px}
+.rate b{display:block;font-family:"Playfair Display",serif;font-size:clamp(30px,3.6vw,40px);line-height:1;color:var(--teal);white-space:nowrap}
+.rate span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.rate em{font-style:normal;font-weight:600;color:var(--ink)}
+.scale{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,3vw,28px);margin-top:28px}
+.scalehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0}
+.row .lab{font-size:15px;line-height:1.25}
+.row .lab small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:26px;background:linear-gradient(to right,var(--z1) 0 46.15%,var(--z2) 46.15% 69.23%,var(--z3) 69.23% 100%)}
+.bar{position:absolute;left:0;top:7px;height:12px;background:var(--teal)}
+.bar.c{background:var(--gold)}
+.val{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:12px;font-size:13px;color:var(--mute)}
+.ticks{position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.note{font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.card .big{font-family:"Playfair Display",serif;font-size:28px;line-height:1.1;white-space:nowrap}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;margin-top:12px;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:2px;margin:0 6px 6px 0}
+.tag.s{background:var(--z1)}.tag.b{background:var(--z3)}.tag.m{background:var(--z2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+tbody tr.grp td{font-family:"Playfair Display",serif;font-weight:700;font-size:17px;text-align:left;padding-top:18px;border-bottom:1px solid var(--ink)}
+.up{color:var(--up)}.dn{color:var(--down)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cta{background:var(--teal);color:#fff}
+.cta h2{color:#fff}.cta p{color:#e6efe9}
+.cta a{color:#fff;font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.src li{margin:.3em 0}
+.src a{color:var(--teal)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.axis{grid-template-columns:104px minmax(0,1fr) 66px;gap:8px}.row .lab{font-size:14px}table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:14px max(5vw,16px) 0;font:15px Jost,system-ui,sans-serif"><a href="/" style="color:#2D6A5A">← marianacarnevali.com</a></p>
+
+
+<section class="band">
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>South Florida houses still favor sellers. Condos favor buyers.</h1>
+      <p class="lede">Tri-County market report for Miami-Dade, Broward and Palm Beach: October 2026 closed sales, plus where mortgage rates and the Fed stand heading into December.</p>
+      <p class="by">Mariana Carnevali, PA · United Realty Group · Updated December 2026</p>
+    </div>
+    <div class="rates" aria-label="Interest rate snapshot">
+      <div class="rate"><b>7.21%</b><span>30-yr fixed average, Freddie Mac, Nov 25. <em>Up from 6.23%</em> a year ago.</span></div>
+      <div class="rate"><b>6.54%</b><span>15-yr fixed average, Freddie Mac, Nov 25. <em>Up from 5.51%</em> a year ago.</span></div>
+      <div class="rate"><b>3.75–4.00%</b><span>Fed funds target range after the Fed's September hike.</span></div>
+      <div class="rate"><b>Dec 9</b><span>Next Fed decision. Markets price a <em>25 bp hike</em> as very likely.</span></div>
+    </div>
+  </div>
+
+  <div class="scale">
+    <div class="scalehead">
+      <h3>Months of supply, October 2026</h3>
+      <div class="legend"><span><i style="background:var(--z1)"></i>Seller's market (under 6)</span><span><i style="background:var(--z2)"></i>Balanced (6–9)</span><span><i style="background:var(--z3)"></i>Buyer's market (over 9)</span></div>
+    </div>
+    <div id="rows"></div>
+    <div class="axis"><span></span><div class="ticks" id="ticks"></div><span></span></div>
+    <p class="note">Teal bars are single-family homes; gold bars are condos and townhomes. Months of supply is how long current inventory would last at today's sales pace.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>County by county</h2>
+  <div class="cols" id="cards"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>Interest rates: what changed</h2>
+  <div class="two">
+    <div>
+      <p><strong>Mortgage rates are above 7% again.</strong> Freddie Mac's weekly survey put the 30-year fixed at 7.21% on November 25, down slightly from 7.28% the week before but a full point higher than a year ago (6.23%). The 15-year fixed averaged 6.54%.</p>
+      <p><strong>The Fed has turned from cutting to hiking.</strong> After holding at 3.50–3.75% for most of the year, the Federal Reserve raised its target range by a quarter point on September 16 to 3.75–4.00%, its first increase in three years, and held in October. Inflation has stayed sticky, with core PCE at 3.3% year over year in October.</p>
+    </div>
+    <div>
+      <p><strong>December 9 is the date to watch.</strong> Futures markets are pricing a high probability of another quarter-point hike at the Fed's December 8–9 meeting. Mortgage rates follow the 10-year Treasury more than the Fed directly, but a hike would make a near-term drop in rates less likely.</p>
+      <p><strong>What it means for you.</strong> Buyers who are ready should compare lenders, ask about rate locks and temporary buydowns, and focus on the monthly payment rather than waiting for a rate drop. Sellers should price for today's payments: buyers are qualifying at 7%, not 6%.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>The full numbers</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>October 2026</th><th>Median price</th><th>vs. Oct 2025</th><th>Closed sales</th><th>vs. Oct 2025</th><th>Active listings</th><th>Days to contract</th><th>% of list price</th><th>Cash sales</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="note">Median days from listing to contract; median percentage of original list price received. Source: MIAMI REALTORS® + RWorld, October 2026 statistics, released November 16, 2026.</p>
+</div>
+</section>
+
+<section class="band cta">
+<div class="wrap">
+  <h2>Thinking about buying or selling?</h2>
+  <p>Every neighborhood moves differently from the county average. I'll walk you through the numbers for your street, your building and your budget, in English, Spanish or French.</p>
+  <p><a href="/#contact">Contact Mariana</a></p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h3>Sources</h3>
+  <ul class="src">
+    <li><a href="https://www.miamirealtors.com/2026/11/16/miami-dade-home-sales-continue-to-outpace-last-year/">MIAMI REALTORS® + RWorld: Miami-Dade, October 2026</a></li>
+    <li><a href="https://www.miamirealtors.com/2026/11/16/broward-real-estate-market-shows-resilience-through-october/">MIAMI REALTORS® + RWorld: Broward, October 2026</a></li>
+    <li><a href="https://www.miamirealtors.com/2026/11/16/palm-beach-county-condo-sales-post-year-over-year-increase/">MIAMI REALTORS® + RWorld: Palm Beach, October 2026</a></li>
+    <li><a href="https://www.globenewswire.com/news-release/2026/11/25/3410486/0/en/mortgage-rates-dip-to-7-21.html">Freddie Mac Primary Mortgage Market Survey, November 25, 2026</a></li>
+    <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve FOMC calendar and statements</a></li>
+  </ul>
+  <p class="src">Statistics may vary depending on reporting dates. Information is believed reliable but not guaranteed. Not financial advice.</p>
+</div>
+</section>
+
+<script>
+{
+const D=[
+ {c:"Miami-Dade",t:"Single-family",k:"s",med:706000,medc:3.52,sales:782,salesc:-11.8,act:4739,actc:-13.81,ms:5.4,dtc:42,dtcp:50,pct:96,cash:25.8},
+ {c:"Miami-Dade",t:"Condo / townhome",k:"c",med:397500,medc:-0.63,sales:907,salesc:-9.57,act:11989,actc:-5.30,ms:12.7,dtc:70,dtcp:72,pct:94,cash:48.4},
+ {c:"Broward",t:"Single-family",k:"s",med:610000,medc:-0.20,sales:892,salesc:-13.9,act:4467,actc:-16.72,ms:4.4,dtc:41,dtcp:55,pct:96,cash:25.4},
+ {c:"Broward",t:"Condo / townhome",k:"c",med:240300,medc:-7.22,sales:858,salesc:-11.91,act:9814,actc:-11.03,ms:10.6,dtc:65,dtcp:77,pct:92,cash:52.7},
+ {c:"Palm Beach",t:"Single-family",k:"s",med:682500,medc:6.14,sales:1080,salesc:-13.9,act:4801,actc:-16.79,ms:3.9,dtc:37,dtcp:51,pct:94,cash:45.9},
+ {c:"Palm Beach",t:"Condo / townhome",k:"c",med:300000,medc:-4.76,sales:772,salesc:0.52,act:6139,actc:-13.96,ms:7.1,dtc:53,dtcp:72,pct:93,cash:59.7}
+];
+const MAX=13;
+const $=n=>"$"+n.toLocaleString("en-US");
+const pc=v=>`<span class="${v>=0?'up':'dn'}">${v>0?'+':''}${v.toFixed(1)}%</span>`;
+const zone=m=>m<6?["s","Seller's market"]:m<=9?["m","Balanced"]:["b","Buyer's market"];
+document.getElementById("rows").innerHTML=D.map(d=>`<div class="row"><div class="lab">${d.c}<small>${d.t}</small></div><div class="track"><div class="bar ${d.k=='c'?'c':''}" style="width:${(d.ms/MAX*100).toFixed(1)}%"></div></div><div class="val">${d.ms} mo</div></div>`).join("");
+document.getElementById("ticks").innerHTML=[0,3,6,9,12].map(v=>`<span style="left:${(v/MAX*100).toFixed(2)}%">${v}</span>`).join("");
+const counties=["Miami-Dade","Broward","Palm Beach"];
+const blurb={
+ "Miami-Dade":"Single-family prices kept rising and homes went under contract faster than last year. Sales dipped in October, but year-to-date sales are still up about 4%. Condo inventory is falling but remains high.",
+ "Broward":"House prices are flat and the inventory of homes for sale dropped 17%, so well-priced houses are moving faster. Condo prices softened about 7%, giving condo buyers room to negotiate.",
+ "Palm Beach":"The tightest single-family market of the three, with prices up 6% and under four months of supply. Condo sales rose slightly year over year, and more than half of all purchases were cash."
+};
+document.getElementById("cards").innerHTML=counties.map(c=>{const [s,k]=D.filter(d=>d.c==c);const zs=zone(s.ms),zk=zone(k.ms);return `<div class="card"><h3>${c}</h3><span class="tag ${zs[0]}">Houses: ${zs[1]}</span><span class="tag ${zk[0]}">Condos: ${zk[1]}</span><dl class="kv"><dt>Single-family median</dt><dd>${$(s.med)} ${pc(s.medc)}</dd><dt>Condo median</dt><dd>${$(k.med)} ${pc(k.medc)}</dd><dt>Houses: days to contract</dt><dd>${s.dtc} (was ${s.dtcp})</dd><dt>Condos: days to contract</dt><dd>${k.dtc} (was ${k.dtcp})</dd></dl><p class="note" style="margin-top:12px">${blurb[c]}</p></div>`}).join("");
+document.getElementById("tbody").innerHTML=counties.map(c=>`<tr class="grp"><td colspan="9">${c}</td></tr>`+D.filter(d=>d.c==c).map(d=>`<tr><td>${d.t}</td><td>${$(d.med)}</td><td>${pc(d.medc)}</td><td>${d.sales.toLocaleString("en-US")}</td><td>${pc(d.salesc)}</td><td>${d.act.toLocaleString("en-US")}</td><td>${d.dtc}</td><td>${d.pct}%</td><td>${d.cash}%</td></tr>`).join("")).join("");
+}
+</script>
+
+</body>
+</html>

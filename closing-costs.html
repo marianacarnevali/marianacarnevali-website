@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing Cost Calculator</title>
+<meta name="description" content="Estimate Florida closing costs for buyers and sellers in Miami-Dade, Broward and Palm Beach. English and Spanish.">
+<meta property="og:title" content="Closing Cost Calculator">
+<meta property="og:description" content="Estimate Florida closing costs for buyers and sellers in Miami-Dade, Broward and Palm Beach. English and Spanish.">
+<meta property="og:image" content="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/mariana-profile.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%232D6A5A%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia,serif%27 font-size=%2728%27 fill=%27%23F2EDE4%27 text-anchor=%27middle%27%3EMC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a client tool that answers "how much will I pay / take home?"
+   IDEA the settlement statement a title company hands you, simplified
+   PICTURE one horizontal bar that splits the total into its parts, above the itemized statement
+   COLOUR site palette: cream ground, near-black ink, teal lead, gold accent
+   TYPE Playfair Display + Jost (site fonts)
+   LAYOUT laptop: inputs left, result right (sticky); phone: result summary first as a slim bar, inputs, statement */
+:root{color-scheme:light dark;--bg:light-dark(#F2EDE4,#151a18);--panel:light-dark(#fbf8f2,#1d2421);--ink:light-dark(#1C1C1A,#eeeae2);--mute:light-dark(#5b5a54,#a9a79f);--teal:light-dark(#2D6A5A,#6fb7a2);--gold:light-dark(#A08840,#d2b866);--rule:light-dark(#d9d1c3,#33403b);--c1:light-dark(#2D6A5A,#6fb7a2);--c2:light-dark(#A08840,#d2b866);--c3:light-dark(#7d9c92,#4f7a6d);--c4:light-dark(#c9b98a,#8a7a45);--c5:light-dark(#9a948a,#6b675f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.2vw,46px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.lede{color:var(--mute);margin:.5em 0 0;max-width:60ch}
+.seg{display:inline-flex;border:1px solid var(--teal);border-radius:3px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;padding:10px 18px;border:0;background:transparent;color:var(--teal);cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,2.5vw,24px)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.f .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:0}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-family:"Playfair Display",serif;font-weight:700;font-size:18px;margin-bottom:10px;padding:0}
+.res{position:sticky;top:12px}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.total .big{font-family:"Playfair Display",serif;font-size:clamp(34px,4.6vw,48px);line-height:1;color:var(--teal);white-space:nowrap}
+.total .lbl{font-size:15px;color:var(--mute)}
+.sub{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:10px}
+.sub b{white-space:nowrap}
+.stack{display:flex;height:22px;margin:18px 0 8px;border-radius:2px;overflow:hidden;background:var(--rule)}
+.stack div{height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.keys i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+.stmt{margin-top:18px}
+.grp{font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink);padding:14px 0 4px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.li span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.li small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.4}
+.li.tot{border-bottom:2px solid var(--ink);font-weight:600}
+.disc{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
+.cta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:11px 18px;border-radius:3px;font-weight:500}
+.reset{font:inherit;font-size:14px;background:none;border:1px solid var(--rule);color:var(--ink);padding:10px 14px;border-radius:3px;cursor:pointer;min-height:44px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:14px max(5vw,16px) 0;font:15px Jost,system-ui,sans-serif"><a href="/" style="color:#2D6A5A">← marianacarnevali.com</a></p>
+
+
+<section class="band">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1 id="t-title">Florida Closing Cost Calculator</h1>
+      <p class="lede" id="t-lede">Estimate what you'll pay at closing, or what you'll take home, for a home in Miami-Dade, Broward or Palm Beach.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">English</button><button id="l-es" aria-pressed="false">Español</button></div>
+  </div>
+  <div class="tools"><div class="seg" role="group" aria-label="Side"><button id="s-buy" aria-pressed="true">I'm buying</button><button id="s-sell" aria-pressed="false">I'm selling</button></div></div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="f">
+        <div><label for="price" data-t="price">Purchase price</label><input id="price" inputmode="numeric" value="550,000"></div>
+        <div><label for="county" data-t="county">County</label><select id="county"><option value="md">Miami-Dade</option><option value="br" selected>Broward</option><option value="pb">Palm Beach</option></select></div>
+        <div><label for="ptype" data-t="ptype">Property type</label><select id="ptype"><option value="sf" data-t="sf">Single-family home</option><option value="co" data-t="co">Condo / townhome</option></select></div>
+        <div><label for="titlepay" data-t="titlepay">Owner's title policy paid by</label><select id="titlepay"><option value="buyer" data-t="buyer">Buyer</option><option value="seller" data-t="seller">Seller</option></select><div class="hint" data-t="titlehint">Set by your contract. Local custom is pre-selected.</div></div>
+        <div class="full"><label for="hoa" data-t="hoa">HOA or condo association?</label><select id="hoa"><option value="1" data-t="yes">Yes</option><option value="0" data-t="no">No</option></select></div>
+      </div>
+
+      <fieldset id="buyF">
+        <legend data-t="financing">Financing</legend>
+        <div class="f">
+          <div><label for="down" data-t="down">Down payment (%)</label><input id="down" inputmode="decimal" value="20"><div class="hint" data-t="cashhint">Enter 100 for a cash purchase.</div></div>
+          <div><label for="rate" data-t="rate">Interest rate (%)</label><input id="rate" inputmode="decimal" value="7.21"></div>
+          <div><label for="lender" data-t="lender">Lender fees ($)</label><input id="lender" inputmode="numeric" value="2,500"><div class="hint" data-t="lenderhint">Origination, underwriting, credit report. Ask your lender.</div></div>
+          <div><label for="ins" data-t="ins">Homeowners insurance, yearly ($)</label><input id="ins" inputmode="numeric" value="5,500"></div>
+          <div class="full"><label for="tax" data-t="tax">Property taxes, yearly ($)</label><input id="tax" inputmode="numeric" value="10,450"><div class="hint" data-t="taxhint">After a sale, taxes reset to roughly 1.8% to 2.1% of the price. Check the county property appraiser.</div></div>
+        </div>
+      </fieldset>
+
+      <fieldset id="sellF" hidden>
+        <legend data-t="saleterms">Sale terms</legend>
+        <div class="f">
+          <div><label for="lcom" data-t="lcom">Listing broker commission (%)</label><input id="lcom" inputmode="decimal" value="3"></div>
+          <div><label for="bcom" data-t="bcom">Buyer's broker paid by seller (%)</label><input id="bcom" inputmode="decimal" value="2.5"><div class="hint" data-t="bcomhint">Negotiable. Enter 0 if the seller is not offering it.</div></div>
+          <div><label for="payoff" data-t="payoff">Mortgage payoff ($)</label><input id="payoff" inputmode="numeric" value="220,000"></div>
+          <div><label for="stax" data-t="stax">Property taxes, yearly ($)</label><input id="stax" inputmode="numeric" value="7,200"></div>
+          <div class="full"><label for="month" data-t="month">Closing month</label><select id="month"></select><div class="hint" data-t="monthhint">Florida taxes are paid in arrears, so the seller credits the buyer for this year's taxes up to closing.</div></div>
+        </div>
+      </fieldset>
+      <div class="cta"><button class="reset" id="reset" data-t="reset">Reset to example</button></div>
+    </div>
+
+    <div class="panel res" aria-live="polite">
+      <div class="total"><span class="lbl" id="totLbl"></span><span class="big" id="totBig"></span></div>
+      <div class="sub" id="sub"></div>
+      <div class="stack" id="stack"></div>
+      <div class="keys" id="keys"></div>
+      <div class="stmt" id="stmt"></div>
+      <p class="disc" data-t="disc">Estimate only, for planning. Rates follow Florida statute (documentary stamp and intangible taxes) and Florida's promulgated title insurance rates; third-party fees are shown as typical Tri-County ranges, since every buyer and seller chooses their own title company and vendors. The title company's settlement statement is the final word. Not legal or tax advice.</p>
+      <div class="cta"><a href="/#contact" data-t="ctaBtn">Get an exact estimate from Mariana</a></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script>
+{
+const T={
+en:{title:"Florida Closing Cost Calculator",lede:"Estimate what you'll pay at closing, or what you'll take home, for a home in Miami-Dade, Broward or Palm Beach.",buyBtn:"I'm buying",sellBtn:"I'm selling",price:"Purchase price",sprice:"Sale price",county:"County",ptype:"Property type",sf:"Single-family home",co:"Condo / townhome",titlepay:"Owner's title policy paid by",buyer:"Buyer",seller:"Seller",titlehint:"Set by your contract. Local custom is pre-selected.",hoa:"HOA or condo association?",yes:"Yes",no:"No",financing:"Financing",down:"Down payment (%)",cashhint:"Enter 100 for a cash purchase.",rate:"Interest rate (%)",lender:"Lender fees ($)",lenderhint:"Origination, underwriting, credit report. Ask your lender.",ins:"Homeowners insurance, yearly ($)",tax:"Property taxes, yearly ($)",taxhint:"After a sale, taxes reset to roughly 1.8% to 2.1% of the price. Check the county property appraiser.",saleterms:"Sale terms",lcom:"Listing broker commission (%)",bcom:"Buyer's broker paid by seller (%)",bcomhint:"Negotiable. Enter 0 if the seller is not offering it.",payoff:"Mortgage payoff ($)",stax:"Property taxes, yearly ($)",month:"Closing month",monthhint:"Florida taxes are paid in arrears, so the seller credits the buyer for this year's taxes up to closing.",reset:"Reset to example",disc:"Estimate only, for planning. Rates follow Florida statute (documentary stamp and intangible taxes) and Florida's promulgated title insurance rates; third-party fees are shown as typical Tri-County ranges, since every buyer and seller chooses their own title company and vendors. The title company's settlement statement is the final word. Not legal or tax advice.",ctaBtn:"Get an exact estimate from Mariana",
+totBuy:"Closing costs",totSell:"Estimated net proceeds",cashClose:"Cash to close",loan:"Loan",pctPrice:"of price",costs:"Total selling costs",
+gGov:"Government taxes and recording",gTitle:"Title and settlement",gLoan:"Lender and loan",gPre:"Prepaids and escrow",gInsp:"Inspections and reports",gCom:"Commissions",gCred:"Credits and payoff",
+docNote:"Doc stamps on the note",docNoteN:"$0.35 per $100 of the loan",intang:"Intangible tax on the mortgage",intangN:"0.2% of the loan",rec:"Recording fees",recN:"Deed and mortgage, approximate",
+owner:"Owner's title policy",ownerN:"Florida promulgated rate",lenderPol:"Lender's title policy and endorsements",lenderPolN:"Simultaneous issue with the owner's policy",settle:"Settlement / closing fee",search:"Title search",lien:"Municipal lien search",estop:"HOA estoppel letter",estopN:"Capped by Florida law; rush fees extra",
+lfees:"Lender fees",appr:"Appraisal",interest:"Prepaid interest",interestN:"About 15 days",insPrem:"First-year insurance premium",escIns:"Insurance escrow",escInsN:"2 months",escTax:"Property tax escrow",escTaxN:"3 months",
+insp:"Home inspection",wind:"Wind mitigation and 4-point",survey:"Survey",
+deedStamps:"Doc stamps on the deed",deedN_md_sf:"Miami-Dade: $0.60 per $100 (single-family)",deedN_md_co:"Miami-Dade: $0.60 + $0.45 surtax per $100 (not single-family)",deedN:"$0.70 per $100 of the price",
+lcomL:"Listing broker",bcomL:"Buyer's broker",taxCred:"Property tax credit to buyer",taxCredN:"Prorated to the closing month",payoffL:"Mortgage payoff",
+months:["January","February","March","April","May","June","July","August","September","October","November","December"]},
+es:{title:"Calculadora de gastos de cierre en Florida",lede:"Calcula cuánto pagarás al cierre, o cuánto recibirás, por una propiedad en Miami-Dade, Broward o Palm Beach.",buyBtn:"Voy a comprar",sellBtn:"Voy a vender",price:"Precio de compra",sprice:"Precio de venta",county:"Condado",ptype:"Tipo de propiedad",sf:"Casa unifamiliar",co:"Condo / townhouse",titlepay:"Póliza de título del propietario la paga",buyer:"Comprador",seller:"Vendedor",titlehint:"Lo define tu contrato. Viene marcada la costumbre local.",hoa:"¿Tiene HOA o asociación de condominio?",yes:"Sí",no:"No",financing:"Financiamiento",down:"Inicial (%)",cashhint:"Pon 100 si compras de contado.",rate:"Tasa de interés (%)",lender:"Cargos del banco ($)",lenderhint:"Originación, underwriting, reporte de crédito. Pregúntale a tu banco.",ins:"Seguro de la vivienda, anual ($)",tax:"Impuestos de propiedad, anuales ($)",taxhint:"Después de una venta, los impuestos se recalculan a aprox. 1.8% a 2.1% del precio. Consulta al tasador del condado.",saleterms:"Condiciones de venta",lcom:"Comisión del broker vendedor (%)",bcom:"Broker del comprador pagado por el vendedor (%)",bcomhint:"Negociable. Pon 0 si el vendedor no lo ofrece.",payoff:"Saldo de la hipoteca ($)",stax:"Impuestos de propiedad, anuales ($)",month:"Mes de cierre",monthhint:"En Florida los impuestos se pagan vencidos, así que el vendedor le acredita al comprador lo del año hasta el cierre.",reset:"Volver al ejemplo",disc:"Solo es un estimado para planificar. Las tasas siguen la ley de Florida (documentary stamps e intangible tax) y las tarifas promulgadas de seguro de título; los demás cargos se muestran como rangos típicos del Tri-County, porque cada comprador y vendedor elige su compañía de título y sus proveedores. La palabra final la tiene el settlement statement de la compañía de título. No es asesoría legal ni fiscal.",ctaBtn:"Pídele a Mariana un estimado exacto",
+totBuy:"Gastos de cierre",totSell:"Neto estimado para el vendedor",cashClose:"Efectivo para cerrar",loan:"Préstamo",pctPrice:"del precio",costs:"Total de gastos de venta",
+gGov:"Impuestos del gobierno y registro",gTitle:"Título y cierre",gLoan:"Banco y préstamo",gPre:"Prepagos y escrow",gInsp:"Inspecciones y reportes",gCom:"Comisiones",gCred:"Créditos y pago de hipoteca",
+docNote:"Doc stamps sobre el pagaré",docNoteN:"$0.35 por cada $100 del préstamo",intang:"Intangible tax sobre la hipoteca",intangN:"0.2% del préstamo",rec:"Gastos de registro",recN:"Escritura e hipoteca, aproximado",
+owner:"Póliza de título del propietario",ownerN:"Tarifa promulgada de Florida",lenderPol:"Póliza de título del banco y endosos",lenderPolN:"Emisión simultánea con la del propietario",settle:"Cargo de cierre (settlement)",search:"Búsqueda de título",lien:"Búsqueda de gravámenes municipales",estop:"Carta de estoppel de la HOA",estopN:"Con tope por ley de Florida; urgencias se cobran aparte",
+lfees:"Cargos del banco",appr:"Tasación (appraisal)",interest:"Interés prepagado",interestN:"Aprox. 15 días",insPrem:"Prima del seguro, primer año",escIns:"Escrow del seguro",escInsN:"2 meses",escTax:"Escrow de impuestos",escTaxN:"3 meses",
+insp:"Inspección de la vivienda",wind:"Wind mitigation y 4-point",survey:"Survey (agrimensura)",
+deedStamps:"Doc stamps sobre la escritura",deedN_md_sf:"Miami-Dade: $0.60 por cada $100 (casa unifamiliar)",deedN_md_co:"Miami-Dade: $0.60 + $0.45 de recargo por cada $100 (no unifamiliar)",deedN:"$0.70 por cada $100 del precio",
+lcomL:"Broker vendedor",bcomL:"Broker del comprador",taxCred:"Crédito de impuestos al comprador",taxCredN:"Prorrateado al mes de cierre",payoffL:"Pago de la hipoteca",
+months:["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]}
+};
+let lang="en",side="buy";
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/[^0-9.]/g,""));return isFinite(v)?v:0};
+const money=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const titleRate=p=>{const b=[[1e5,5.75],[1e6,5],[5e6,2.5],[1e7,2.25],[Infinity,2]];let r=0,lo=0;for(const[hi,rt]of b){if(p>lo){r+=(Math.min(p,hi)-lo)/1000*rt}lo=hi}return Math.max(r,100)};
+const r=(n,lo,hi,note)=>[n,lo,note,hi];
+const lo=x=>x[1],hi=x=>x[3]??x[1];
+const rng=(a,b)=>Math.round(a)==Math.round(b)?money(a):money(a)+" – "+money(b);
+const CUSTOM={md:"buyer",br:"buyer",pb:"seller"};
+const COLORS=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+function fillMonths(){const m=$("month"),cur=m.value||"2";m.innerHTML=T[lang].months.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join("");m.value=cur}
+function applyLang(){const t=T[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(t[k])el.textContent=t[k]});$("t-title").textContent=t.title;$("t-lede").textContent=t.lede;$("s-buy").textContent=t.buyBtn;$("s-sell").textContent=t.sellBtn;$("l-en").setAttribute("aria-pressed",lang=="en");$("l-es").setAttribute("aria-pressed",lang=="es");fillMonths();calc()}
+function calc(){
+ const t=T[lang],P=num("price"),cty=$("county").value,ty=$("ptype").value,hoa=$("hoa").value=="1",tp=$("titlepay").value;
+ document.querySelector('label[for=price]').textContent=side=="buy"?t.price:t.sprice;
+ const owner=titleRate(P),G=[];
+ if(side=="buy"){
+  const dp=Math.min(Math.max(num("down"),0),100),L=P*(1-dp/100),fin=L>0,rate=num("rate")/100,tax=num("tax"),ins=num("ins");
+  G.push([t.gGov,[fin&&[t.docNote,L*.0035,t.docNoteN],fin&&[t.intang,L*.002,t.intangN],r(t.rec,fin?150:80,fin?350:150,t.recN)]]);
+  G.push([t.gTitle,[tp=="buyer"&&[t.owner,owner,t.ownerN],fin&&r(t.lenderPol,175,425,t.lenderPolN),r(t.settle,500,1200),tp=="buyer"&&r(t.search,150,300),tp=="buyer"&&r(t.lien,150,400)]]);
+  fin&&G.push([t.gLoan,[[t.lfees,num("lender")],r(t.appr,500,800),[t.interest,L*rate/365*15,t.interestN]]]);
+  G.push([t.gPre,[[t.insPrem,ins],fin&&[t.escIns,ins/12*2,t.escInsN],fin&&[t.escTax,tax/12*3,t.escTaxN]]]);
+  G.push([t.gInsp,[r(t.insp,ty=="sf"?450:350,ty=="sf"?700:500),r(t.wind,ty=="sf"?150:0,ty=="sf"?250:0),r(t.survey,ty=="sf"?400:0,ty=="sf"?650:0)]]);
+  var groups=G.map(([n,it])=>[n,it.filter(x=>x&&hi(x)>0)]).filter(g=>g[1].length);
+  const tl=groups.reduce((s,g)=>s+g[1].reduce((a,x)=>a+lo(x),0),0),th=groups.reduce((s,g)=>s+g[1].reduce((a,x)=>a+hi(x),0),0);
+  $("totLbl").textContent=t.totBuy;$("totBig").textContent=rng(tl,th);
+  $("sub").innerHTML=`<span>${esc((tl/P*100||0).toFixed(1))}–${esc((th/P*100||0).toFixed(1))}% ${esc(t.pctPrice)}</span><span>${esc(t.cashClose)}: <b>${rng(tl+P-L,th+P-L)}</b></span>${fin?`<span>${esc(t.loan)}: <b>${money(L)}</b></span>`:""}`;
+  render(groups,(tl+th)/2);
+ }else{
+  const lc=num("lcom")/100,bc=num("bcom")/100,pay=num("payoff"),stx=num("stax"),mo=+$("month").value;
+  const deed=cty=="md"?P*(ty=="sf"?.006:.0105):P*.007,deedN=cty=="md"?(ty=="sf"?t.deedN_md_sf:t.deedN_md_co):t.deedN;
+  G.push([t.gCom,[[t.lcomL,P*lc],[t.bcomL,P*bc]]]);
+  G.push([t.gGov,[[t.deedStamps,deed,deedN],r(t.rec,20,100,t.recN)]]);
+  G.push([t.gTitle,[tp=="seller"&&[t.owner,owner,t.ownerN],r(t.settle,500,1200),tp=="seller"&&r(t.search,150,300),tp=="seller"&&r(t.lien,150,400),hoa&&r(t.estop,299,450,t.estopN)]]);
+  G.push([t.gCred,[[t.taxCred,stx*(mo*30.4+15)/365,t.taxCredN]]]);
+  var groups=G.map(([n,it])=>[n,it.filter(x=>x&&hi(x)>0)]).filter(g=>g[1].length);
+  const cl=groups.reduce((s,g)=>s+g[1].reduce((a,x)=>a+lo(x),0),0),ch=groups.reduce((s,g)=>s+g[1].reduce((a,x)=>a+hi(x),0),0);
+  $("totLbl").textContent=t.totSell;$("totBig").textContent=rng(P-ch-pay,P-cl-pay);
+  $("sub").innerHTML=`<span>${esc(t.costs)}: <b>${rng(cl,ch)}</b></span><span>${esc((cl/P*100||0).toFixed(1))}–${esc((ch/P*100||0).toFixed(1))}% ${esc(t.pctPrice)}</span>${pay>0?`<span>${esc(t.payoffL)}: <b>${money(pay)}</b></span>`:""}`;
+  render(groups,(cl+ch)/2);
+ }
+}
+function render(groups,total){
+ const sums=groups.map(g=>g[1].reduce((a,x)=>a+(lo(x)+hi(x))/2,0)),sl=groups.map(g=>g[1].reduce((a,x)=>a+lo(x),0)),sh=groups.map(g=>g[1].reduce((a,x)=>a+hi(x),0));
+ $("stack").innerHTML=sums.map((s,i)=>`<div style="width:${(s/total*100||0).toFixed(2)}%;background:${COLORS[i%5]}" title="${esc(groups[i][0])}"></div>`).join("");
+ $("keys").innerHTML=groups.map((g,i)=>`<span><i style="background:${COLORS[i%5]}"></i>${esc(g[0])}</span>`).join("");
+ $("stmt").innerHTML=groups.map((g,i)=>`<div class="grp">${esc(g[0])}</div>`+g[1].map(x=>{const[n,v,note]=x;return `<div class="li"><span>${esc(n)}</span><span>${rng(lo(x),hi(x))}</span>${note?`<small>${esc(note)}</small>`:""}</div>`}).join("")+`<div class="li tot"><span></span><span>${rng(sl[i],sh[i])}</span></div>`).join("");
+}
+const DEF={price:"550,000",down:"20",rate:"7.21",lender:"2,500",ins:"5,500",tax:"10,450",lcom:"3",bcom:"2.5",payoff:"220,000",stax:"7,200"};
+function setSide(s){side=s;$("s-buy").setAttribute("aria-pressed",s=="buy");$("s-sell").setAttribute("aria-pressed",s=="sell");$("buyF").hidden=s!="buy";$("sellF").hidden=s!="sell";calc()}
+$("l-en").onclick=()=>{lang="en";applyLang()};$("l-es").onclick=()=>{lang="es";applyLang()};
+$("s-buy").onclick=()=>setSide("buy");$("s-sell").onclick=()=>setSide("sell");
+$("county").onchange=()=>{$("titlepay").value=CUSTOM[$("county").value];calc()};
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));
+document.querySelectorAll("input[inputmode=numeric]").forEach(el=>el.addEventListener("blur",()=>{const v=num(el.id);el.value=v?v.toLocaleString("en-US"):""}));
+$("reset").onclick=()=>{for(const k in DEF)$(k).value=DEF[k];$("county").value="br";$("ptype").value="sf";$("hoa").value="1";$("titlepay").value="buyer";$("month").value="2";calc()};
+fillMonths();$("month").value="2";applyLang();
+}
+</script>
+
+</body>
+</html>
