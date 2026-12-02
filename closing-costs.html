@@ -170,7 +170,7 @@ function applyLang(){const t=T[lang];try{localStorage.setItem("lang",lang)}catch
 function calc(){
  const t=T[lang],P=num("price"),cty=$("county").value,ty=$("ptype").value,hoa=$("hoa").value=="1",tp=$("titlepay").value;
  document.querySelector('label[for=price]').textContent=side=="buy"?t.price:t.sprice;
- if(!P){$("totLbl").textContent=side=="buy"?t.totBuy:t.totSell;$("totBig").textContent="$0";$("sub").innerHTML="";$("stack").innerHTML="";$("keys").innerHTML="";$("stmt").innerHTML=`<p class="empty">${esc(t.empty)}</p>`;return}
+ if(!P){$("totLbl").textContent=side=="buy"?t.totBuy:t.totSell;$("totBig").textContent="";$("sub").innerHTML="";$("stack").innerHTML="";$("keys").innerHTML="";$("stmt").innerHTML=`<p class="empty">${esc(t.empty)}</p>`;return}
  const owner=titleRate(P),G=[];
  if(side=="buy"){
   const hasDp=$("down").value.trim()!=="",dp=Math.min(Math.max(num("down"),0),100),L=hasDp?P*(1-dp/100):0,fin=L>0,rate=num("rate")/100,tax=num("tax"),ins=num("ins");
