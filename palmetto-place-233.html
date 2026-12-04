@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palmetto Place #233 · Boca Raton · Mariana Carnevali</title>
+<meta name="description" content="Fully remodeled 2-bed, 2-bath condo with a private double terrace at Palmetto Place, 99 SE Mizner Blvd #233, Downtown Boca Raton.">
+<meta property="og:title" content="Palmetto Place #233 · Downtown Boca Raton">
+<meta property="og:description" content="Fully remodeled 2/2 with a private double terrace, steps from Mizner Park.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#F2EDE4;--cream2:#EDE7DC;--white:#FAFAF8;--dark:#1C1C1A;--teal:#2D6A5A;--teal-bg:#D4E8E2;--text:#1C1C1A;--muted:#888078;--muted2:#6A6560;--border:#D8D1C4;--gold:#A08840}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;font-weight:300}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:1120px;margin:0 auto;gap:12px}
+.top a.back{font-size:14px;text-decoration:none}
+.lang{display:inline-flex;border:1px solid var(--teal)}
+.lang button{background:none;border:0;padding:7px 14px;font:inherit;font-size:13px;color:var(--teal);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--teal);color:#fff}
+.gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:200px 200px;gap:6px;margin-top:6px}
+.ph{background:linear-gradient(135deg,#d9d1c3,#c9bfae);display:flex;align-items:flex-end;padding:12px;color:#5c554c;font-size:13px;position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.main{grid-row:1/3}
+.ph span{position:relative;background:rgba(250,250,248,.85);padding:3px 8px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:32px 0 20px;border-bottom:1px solid var(--border)}
+.status{display:inline-block;background:var(--teal-bg);color:var(--teal);font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;margin-bottom:10px}
+h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.15}
+.addr{color:var(--muted2);margin-top:6px}
+.price{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,44px);color:var(--teal);white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--border)}
+.facts div{padding:18px 8px;text-align:center;border-right:1px solid var(--border)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:24px}
+.facts span{font-size:12px;color:var(--muted);letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;padding:40px 0}
+h2{font-family:'Playfair Display',serif;font-weight:400;font-size:26px;margin:0 0 14px}
+.sec{margin-bottom:40px}
+.desc p{margin-bottom:14px;font-size:16px}
+.hl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.hl li{padding-left:18px;position:relative}
+.hl li:before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:10px 0;border-bottom:1px solid var(--border);vertical-align:top}
+td:first-child{color:var(--muted2);width:45%}
+.video{aspect-ratio:16/9;background:var(--dark);color:#cfc8bb;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:14px}
+.map{width:100%;aspect-ratio:16/10;border:0}
+.card{background:var(--white);border:1px solid var(--border);padding:28px;position:sticky;top:20px}
+.card .who{font-family:'Playfair Display',serif;font-size:22px}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.btn{display:block;text-align:center;padding:14px;text-decoration:none;font-weight:500;margin-bottom:10px}
+.btn.wa{background:#25D366;color:#fff}
+.btn.call{border:1px solid var(--teal);color:var(--teal)}
+.near{list-style:none}
+.near li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}
+.near li span:last-child{color:var(--muted2)}
+.disc{font-size:12px;color:var(--muted);padding:24px 0 48px;border-top:1px solid var(--border)}
+.draft{background:#fff4d6;border:1px dashed var(--gold);color:#6b5a1e;font-size:13px;padding:10px 14px;margin:8px 0}
+@media(max-width:860px){
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 140px}
+ .ph.main{grid-column:1/3;grid-row:1}
+ .ph.x{display:none}
+ .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .facts div:nth-child(3){border-right:0}
+ .grid{grid-template-columns:1fr;gap:8px}
+ .card{position:static}
+ .hl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="/" data-en="← marianacarnevali.com" data-es="← marianacarnevali.com">← marianacarnevali.com</a>
+  <div class="lang"><button id="l-en" aria-pressed="true">English</button><button id="l-es" aria-pressed="false">Español</button></div>
+</div>
+
+<div class="wrap">
+  <div class="draft">BORRADOR / DRAFT — Fotos de ejemplo. Al publicar van tus fotos reales, con la terraza como foto principal.</div>
+  <div class="gallery">
+    <div class="ph main"><span data-en="Photo 1 · Double terrace" data-es="Foto 1 · Terraza doble">Photo 1 · Double terrace</span></div>
+    <div class="ph"><span data-en="Living room" data-es="Sala">Living room</span></div>
+    <div class="ph x"><span data-en="Remodeled kitchen" data-es="Cocina remodelada">Remodeled kitchen</span></div>
+  </div>
+
+  <div class="head">
+    <div>
+      <div class="status" data-en="For sale" data-es="En venta">For sale</div>
+      <h1 data-en="Private double terrace in the heart of Downtown Boca" data-es="Terraza doble privada en el corazón de Downtown Boca">Private double terrace in the heart of Downtown Boca</h1>
+      <div class="addr">99 SE Mizner Blvd #233 · Palmetto Place · Boca Raton, FL 33432</div>
+    </div>
+    <div class="price">$829,000</div>
+  </div>
+
+  <div class="facts">
+    <div><b>2</b><span data-en="Bedrooms" data-es="Habitaciones">Bedrooms</span></div>
+    <div><b>2</b><span data-en="Bathrooms" data-es="Baños">Bathrooms</span></div>
+    <div><b>1,310</b><span data-en="Sq ft" data-es="Pies²">Sq ft</span></div>
+    <div><b>2003</b><span data-en="Year built" data-es="Año">Year built</span></div>
+    <div><b>$1,542</b><span data-en="HOA / month" data-es="HOA / mes">HOA / month</span></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="sec desc">
+        <h2 data-en="About this home" data-es="Sobre esta propiedad">About this home</h2>
+        <p data-en="One of the few residences at Palmetto Place with a private double terrace: outdoor space for morning coffee, dinners and room to breathe, rarely found in a Downtown Boca condo." data-es="Una de las pocas residencias de Palmetto Place con terraza doble privada: espacio al aire libre para el café de la mañana, cenas y respirar, algo difícil de encontrar en un condo de Downtown Boca.">One of the few residences at Palmetto Place with a private double terrace: outdoor space for morning coffee, dinners and room to breathe, rarely found in a Downtown Boca condo.</p>
+        <p data-en="Fully remodeled: new flooring throughout, refaced kitchen with new appliances and a completely renovated primary bathroom. Impact windows keep the home quiet and protected." data-es="Completamente remodelado: piso nuevo en toda la unidad, cocina renovada con electrodomésticos nuevos y baño principal totalmente remodelado. Las ventanas de impacto mantienen el apartamento silencioso y protegido.">Fully remodeled: new flooring throughout, refaced kitchen with new appliances and a completely renovated primary bathroom. Impact windows keep the home quiet and protected.</p>
+        <p data-en="Walk to Mizner Park, Royal Palm Place, restaurants, shops and the Boca Raton beaches. A full-service building for year-round living or the season." data-es="Camina a Mizner Park, Royal Palm Place, restaurantes, tiendas y las playas de Boca Raton. Un edificio full service para vivir todo el año o pasar la temporada.">Walk to Mizner Park, Royal Palm Place, restaurants, shops and the Boca Raton beaches. A full-service building for year-round living or the season.</p>
+      </div>
+
+      <div class="sec">
+        <h2 data-en="Highlights" data-es="Lo más destacado">Highlights</h2>
+        <ul class="hl">
+          <li data-en="Private double terrace" data-es="Terraza doble privada">Private double terrace</li>
+          <li data-en="Fully remodeled" data-es="Completamente remodelado">Fully remodeled</li>
+          <li data-en="New kitchen appliances" data-es="Electrodomésticos nuevos">New kitchen appliances</li>
+          <li data-en="Renovated primary bath" data-es="Baño principal renovado">Renovated primary bath</li>
+          <li data-en="Impact windows" data-es="Ventanas de impacto">Impact windows</li>
+          <li data-en="Full-service building" data-es="Edificio full service">Full-service building</li>
+          <li data-en="Assigned parking space" data-es="Parking asignado">Assigned parking space</li>
+          <li data-en="Walk to Mizner Park" data-es="A pasos de Mizner Park">Walk to Mizner Park</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h2 data-en="Video tour" data-es="Video recorrido">Video tour</h2>
+        <div class="video" data-en="Video goes here (30–40 second vertical tour made from your photos, or your own walkthrough)" data-es="Aquí va el video (recorrido vertical de 30 a 40 segundos hecho con tus fotos, o tu propio recorrido)">Video goes here (30–40 second vertical tour made from your photos, or your own walkthrough)</div>
+      </div>
+
+      <div class="sec">
+        <h2 data-en="Property details" data-es="Detalles">Property details</h2>
+        <table>
+          <tr><td data-en="Type" data-es="Tipo">Type</td><td data-en="Condominium" data-es="Condominio">Condominium</td></tr>
+          <tr><td data-en="Floor" data-es="Piso">Floor</td><td>2</td></tr>
+          <tr><td data-en="Living area" data-es="Área">Living area</td><td>1,310 sq ft</td></tr>
+          <tr><td data-en="Outdoor space" data-es="Exterior">Outdoor space</td><td data-en="Private double terrace" data-es="Terraza doble privada">Private double terrace</td></tr>
+          <tr><td data-en="HOA fee" data-es="Cuota de HOA">HOA fee</td><td data-en="$1,542 / month" data-es="$1,542 / mes">$1,542 / month</td></tr>
+          <tr><td data-en="Building" data-es="Edificio">Building</td><td data-en="Palmetto Place · 9 stories · built 2003" data-es="Palmetto Place · 9 pisos · construido en 2003">Palmetto Place · 9 stories · built 2003</td></tr>
+          <tr><td data-en="Pets" data-es="Mascotas">Pets</td><td data-en="Allowed, with association restrictions" data-es="Permitidas, con restricciones de la asociación">Allowed, with association restrictions</td></tr>
+          <tr><td data-en="Leasing" data-es="Alquiler">Leasing</td><td data-en="Allowed: up to 2 times a year, 90-day minimum" data-es="Permitido: hasta 2 veces al año, mínimo 90 días">Allowed: up to 2 times a year, 90-day minimum</td></tr>
+          <tr><td>MLS #</td><td>[ ______ ]</td></tr>
+        </table>
+      </div>
+
+      <div class="sec">
+        <h2 data-en="Building amenities" data-es="Amenidades del edificio">Building amenities</h2>
+        <ul class="hl">
+          <li data-en="Heated pool and spa" data-es="Piscina climatizada y spa">Heated pool and spa</li>
+          <li data-en="Fitness center" data-es="Gimnasio">Fitness center</li>
+          <li data-en="Basketball court" data-es="Cancha de básquet">Basketball court</li>
+          <li data-en="Clubhouse and game room" data-es="Clubhouse y sala de juegos">Clubhouse and game room</li>
+          <li data-en="Business center" data-es="Business center">Business center</li>
+          <li data-en="Valet and concierge" data-es="Valet y conserjería">Valet and concierge</li>
+          <li data-en="Manager on site" data-es="Administración en sitio">Manager on site</li>
+          <li data-en="Security" data-es="Seguridad">Security</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h2 data-en="Location" data-es="Ubicación">Location</h2>
+        <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="https://maps.google.com/maps?q=99%20SE%20Mizner%20Blvd%2C%20Boca%20Raton%2C%20FL%2033432&z=15&output=embed"></iframe>
+        <ul class="near" style="margin-top:14px">
+          <li><span>Mizner Park</span><span data-en="walking distance" data-es="caminando">walking distance</span></li>
+          <li><span>Royal Palm Place</span><span data-en="walking distance" data-es="caminando">walking distance</span></li>
+          <li><span data-en="Boca Raton beaches" data-es="Playas de Boca Raton">Boca Raton beaches</span><span data-en="a few minutes by car" data-es="a pocos minutos en carro">a few minutes by car</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <div class="who">Mariana Carnevali, PA</div>
+        <div class="sub">United Realty Group · English · Español</div>
+        <a class="btn wa" id="wa" href="https://wa.me/15619215752?text=Hi%20Mariana%2C%20I%27m%20interested%20in%20Palmetto%20Place%20%23233." target="_blank" rel="noopener" data-en="Ask on WhatsApp" data-es="Escríbeme por WhatsApp">Ask on WhatsApp</a>
+        <a class="btn call" href="tel:+15613062414" data-en="Call 561-306-2414" data-es="Llamar 561-306-2414">Call 561-306-2414</a>
+        <a class="btn call" href="closing-costs.html" data-en="Estimate closing costs" data-es="Calcula los gastos de cierre">Estimate closing costs</a>
+      </div>
+    </aside>
+  </div>
+
+  <p class="disc" data-en="Listed by Mariana Carnevali, PA, United Realty Group. Information deemed reliable but not guaranteed; buyers should verify all details, including square footage and association fees. Equal Housing Opportunity." data-es="Listado por Mariana Carnevali, PA, United Realty Group. Información considerada confiable pero no garantizada; el comprador debe verificar todos los datos, incluidos los pies cuadrados y las cuotas de la asociación. Igualdad de oportunidades en la vivienda.">Listed by Mariana Carnevali, PA, United Realty Group. Information deemed reliable but not guaranteed; buyers should verify all details, including square footage and association fees. Equal Housing Opportunity.</p>
+</div>
+
+<script>
+const WA={en:"Hi Mariana, I'm interested in Palmetto Place #233.",es:"Hola Mariana, me interesa Palmetto Place #233."};
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[l]});
+  document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
+  document.getElementById('l-es').setAttribute('aria-pressed',l==='es');
+  document.getElementById('wa').href='https://wa.me/15619215752?text='+encodeURIComponent(WA[l]);
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('l-en').onclick=()=>setLang('en');
+document.getElementById('l-es').onclick=()=>setLang('es');
+let l0='en';try{const s=localStorage.getItem('lang');if(s==='es'||s==='en')l0=s;else if((navigator.language||'').startsWith('es'))l0='es'}catch(e){}
+setLang(l0);
+</script>
+</body>
+</html>
