@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tri-County Market Report</title>
-<meta name="description" content="South Florida market report: October 2026 home sales, prices and inventory in Miami-Dade, Broward and Palm Beach, plus mortgage rate news.">
+<title>Tri-County Market Report · Reporte de mercado | Mariana Carnevali</title>
+<meta name="description" content="South Florida market report: monthly home sales, prices and inventory in Miami-Dade, Broward and Palm Beach, plus mortgage rates. In English and Spanish.">
 <meta property="og:title" content="Tri-County Market Report">
-<meta property="og:description" content="South Florida market report: October 2026 home sales, prices and inventory in Miami-Dade, Broward and Palm Beach, plus mortgage rate news.">
+<meta property="og:description" content="South Florida market report: monthly home sales, prices and inventory in Miami-Dade, Broward and Palm Beach, plus mortgage rates. In English and Spanish.">
 <meta property="og:image" content="https://raw.githubusercontent.com/marianacarnevali/marianacarnevali-website/main/mariana-profile.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%232D6A5A%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia,serif%27 font-size=%2728%27 fill=%27%23F2EDE4%27 text-anchor=%27middle%27%3EMC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,59 +74,74 @@ tbody tr.grp td{font-family:"Playfair Display",serif;font-weight:700;font-size:1
 .src li{margin:.3em 0}
 .src a{color:var(--teal)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.row,.axis{grid-template-columns:104px minmax(0,1fr) 66px;gap:8px}.row .lab{font-size:14px}table{font-size:13px}th,td{padding:6px 5px}}
+@media(max-width:600px){.row,.axis{grid-template-columns:100px minmax(0,1fr) 84px;gap:8px}.row .lab{font-size:14px}table{font-size:13px}th,td{padding:6px 5px}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px) 0;font:15px Jost,system-ui,sans-serif}
+.topbar a{color:var(--teal)}
+.lang{display:flex;border:1px solid var(--rule)}
+.lang button{font:600 13px Jost,system-ui,sans-serif;padding:6px 12px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--teal);color:#fff}
+.cta .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta .acts a{display:inline-block;padding:11px 18px;border:1px solid #fff;text-decoration:none}
+.cta .acts a.wa{background:#fff;color:var(--teal)}
+.cta .who{margin-top:18px;font-size:14px;color:#e6efe9}
+.disc{font-size:13px;color:var(--mute);max-width:none}
 </style>
 </head>
 <body>
-<p style="margin:0;padding:14px max(5vw,16px) 0;font:15px Jost,system-ui,sans-serif"><a href="/" style="color:#2D6A5A">← marianacarnevali.com</a></p>
+<div class="topbar">
+  <a href="/" data-en="← marianacarnevali.com" data-es="← marianacarnevali.com">← marianacarnevali.com</a>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-es" aria-pressed="false">ES</button></div>
+</div>
 
+<!-- ============================================================
+     MONTHLY UPDATE: change the numbers in the D, RATES and BLURB
+     blocks of the script at the bottom, plus the texts marked
+     "MONTHLY" below. The URL stays the same every month.
+     ============================================================ -->
 
 <section class="band">
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>South Florida houses still favor sellers. Condos favor buyers.</h1>
-      <p class="lede">Tri-County market report for Miami-Dade, Broward and Palm Beach: October 2026 closed sales, plus where mortgage rates and the Fed stand heading into December.</p>
-      <p class="by">Mariana Carnevali, PA · United Realty Group · Updated December 2026</p>
+      <!-- MONTHLY -->
+      <h1 data-en="South Florida houses still favor sellers. Condos favor buyers." data-es="En el Sur de Florida las casas siguen a favor del vendedor. Los condos, a favor del comprador.">South Florida houses still favor sellers. Condos favor buyers.</h1>
+      <p class="lede" data-en="Tri-County market report for Miami-Dade, Broward and Palm Beach: October 2026 closed sales, plus where mortgage rates and the Fed stand in mid-December." data-es="Reporte de mercado del Tri-County (Miami-Dade, Broward y Palm Beach): ventas cerradas de octubre 2026, y cómo están las tasas hipotecarias y la Reserva Federal a mediados de diciembre.">Tri-County market report for Miami-Dade, Broward and Palm Beach: October 2026 closed sales, plus where mortgage rates and the Fed stand in mid-December.</p>
+      <p class="by" data-en="Mariana Carnevali, PA · United Realty Group · Updated December 15, 2026 · New report every month" data-es="Mariana Carnevali, PA · United Realty Group · Actualizado el 15 de diciembre de 2026 · Reporte nuevo cada mes">Mariana Carnevali, PA · United Realty Group · Updated December 15, 2026 · New report every month</p>
     </div>
-    <div class="rates" aria-label="Interest rate snapshot">
-      <div class="rate"><b>7.21%</b><span>30-yr fixed average, Freddie Mac, Nov 25. <em>Up from 6.23%</em> a year ago.</span></div>
-      <div class="rate"><b>6.54%</b><span>15-yr fixed average, Freddie Mac, Nov 25. <em>Up from 5.51%</em> a year ago.</span></div>
-      <div class="rate"><b>3.75–4.00%</b><span>Fed funds target range after the Fed's September hike.</span></div>
-      <div class="rate"><b>Dec 9</b><span>Next Fed decision. Markets price a <em>25 bp hike</em> as very likely.</span></div>
-    </div>
+    <div class="rates" id="rates" aria-label="Interest rate snapshot"></div>
   </div>
 
   <div class="scale">
     <div class="scalehead">
-      <h3>Months of supply, October 2026</h3>
-      <div class="legend"><span><i style="background:var(--z1)"></i>Seller's market (under 6)</span><span><i style="background:var(--z2)"></i>Balanced (6–9)</span><span><i style="background:var(--z3)"></i>Buyer's market (over 9)</span></div>
+      <h3 data-en="Months of supply, October 2026" data-es="Meses de inventario, octubre 2026">Months of supply, October 2026</h3>
+      <div class="legend"><span><i style="background:var(--z1)"></i><span data-en="Seller's market (under 6)" data-es="Mercado de vendedores (menos de 6)">Seller's market (under 6)</span></span><span><i style="background:var(--z2)"></i><span data-en="Balanced (6–9)" data-es="Balanceado (6–9)">Balanced (6–9)</span></span><span><i style="background:var(--z3)"></i><span data-en="Buyer's market (over 9)" data-es="Mercado de compradores (más de 9)">Buyer's market (over 9)</span></span></div>
     </div>
     <div id="rows"></div>
     <div class="axis"><span></span><div class="ticks" id="ticks"></div><span></span></div>
-    <p class="note">Teal bars are single-family homes; gold bars are condos and townhomes. Months of supply is how long current inventory would last at today's sales pace.</p>
+    <p class="note" data-en="Teal bars are single-family homes; gold bars are condos and townhomes. Months of supply is how long current inventory would last at today's sales pace." data-es="Las barras verdes son casas unifamiliares; las doradas, condos y townhouses. Los meses de inventario indican cuánto duraría lo que está a la venta al ritmo de ventas actual.">Teal bars are single-family homes; gold bars are condos and townhomes. Months of supply is how long current inventory would last at today's sales pace.</p>
   </div>
 </div>
 </section>
 
 <section class="band" style="padding-top:0">
 <div class="wrap">
-  <h2>County by county</h2>
+  <h2 data-en="County by county" data-es="Condado por condado">County by county</h2>
   <div class="cols" id="cards"></div>
 </div>
 </section>
 
 <section class="band" style="padding-top:0">
 <div class="wrap">
-  <h2>Interest rates: what changed</h2>
+  <!-- MONTHLY -->
+  <h2 data-en="Interest rates: what changed" data-es="Tasas de interés: qué cambió">Interest rates: what changed</h2>
   <div class="two">
     <div>
-      <p><strong>Mortgage rates are above 7% again.</strong> Freddie Mac's weekly survey put the 30-year fixed at 7.21% on November 25, down slightly from 7.28% the week before but a full point higher than a year ago (6.23%). The 15-year fixed averaged 6.54%.</p>
-      <p><strong>The Fed has turned from cutting to hiking.</strong> After holding at 3.50–3.75% for most of the year, the Federal Reserve raised its target range by a quarter point on September 16 to 3.75–4.00%, its first increase in three years, and held in October. Inflation has stayed sticky, with core PCE at 3.3% year over year in October.</p>
+      <p data-en="Mortgage rates are above 7%. Freddie Mac's weekly survey put the 30-year fixed at 7.23% on December 10, up slightly from 7.21% the week before and a full point higher than a year ago (6.22%). The 15-year fixed averaged 6.51%." data-es="Las tasas hipotecarias están por encima del 7%. La encuesta semanal de Freddie Mac ubicó la tasa fija a 30 años en 7.23% el 10 de diciembre, apenas más que el 7.21% de la semana anterior y un punto completo más que hace un año (6.22%). La fija a 15 años promedió 6.51%.">Mortgage rates are above 7%. Freddie Mac's weekly survey put the 30-year fixed at 7.23% on December 10, up slightly from 7.21% the week before and a full point higher than a year ago (6.22%). The 15-year fixed averaged 6.51%.</p>
+      <p data-en="The Fed raised rates again. On December 9 the Federal Reserve raised its target range by a quarter point to 4.00–4.25%, its second hike since September, in a unanimous vote. The Fed says inflation remains elevated." data-es="La Reserva Federal volvió a subir las tasas. El 9 de diciembre subió su rango objetivo un cuarto de punto, a 4.00–4.25%, su segunda alza desde septiembre, por votación unánime. La Fed dice que la inflación sigue alta.">The Fed raised rates again. On December 9 the Federal Reserve raised its target range by a quarter point to 4.00–4.25%, its second hike since September, in a unanimous vote. The Fed says inflation remains elevated.</p>
     </div>
     <div>
-      <p><strong>December 9 is the date to watch.</strong> Futures markets are pricing a high probability of another quarter-point hike at the Fed's December 8–9 meeting. Mortgage rates follow the 10-year Treasury more than the Fed directly, but a hike would make a near-term drop in rates less likely.</p>
-      <p><strong>What it means for you.</strong> Buyers who are ready should compare lenders, ask about rate locks and temporary buydowns, and focus on the monthly payment rather than waiting for a rate drop. Sellers should price for today's payments: buyers are qualifying at 7%, not 6%.</p>
+      <p data-en="Next date to watch: January 26–27, 2027, the Fed's first meeting of the year. Mortgage rates follow the 10-year Treasury more than the Fed directly, but a Fed that is still hiking makes a quick drop in mortgage rates less likely." data-es="Próxima fecha clave: 26 y 27 de enero de 2027, la primera reunión del año de la Fed. Las tasas hipotecarias siguen más al bono del Tesoro a 10 años que a la Fed, pero mientras la Fed siga subiendo, es poco probable que las tasas hipotecarias bajen rápido.">Next date to watch: January 26–27, 2027, the Fed's first meeting of the year. Mortgage rates follow the 10-year Treasury more than the Fed directly, but a Fed that is still hiking makes a quick drop in mortgage rates less likely.</p>
+      <p data-en="What it means for you. Buyers who are ready should compare lenders, ask about rate locks and temporary buydowns, and focus on the monthly payment rather than waiting for a rate drop. Sellers should price for today's payments: buyers are qualifying at 7%, not 6%." data-es="Qué significa para ti. Si estás listo para comprar, compara lenders, pregunta por el bloqueo de tasa (rate lock) y los buydowns temporales, y enfócate en el pago mensual en vez de esperar a que bajen las tasas. Si vas a vender, pon el precio pensando en los pagos de hoy: los compradores califican con tasas de 7%, no de 6%.">What it means for you. Buyers who are ready should compare lenders, ask about rate locks and temporary buydowns, and focus on the monthly payment rather than waiting for a rate drop. Sellers should price for today's payments: buyers are qualifying at 7%, not 6%.</p>
     </div>
   </div>
 </div>
@@ -134,63 +149,112 @@ tbody tr.grp td{font-family:"Playfair Display",serif;font-weight:700;font-size:1
 
 <section class="band" style="padding-top:0">
 <div class="wrap">
-  <h2>The full numbers</h2>
+  <h2 data-en="The full numbers" data-es="Todos los números">The full numbers</h2>
   <div class="scroll">
     <table>
-      <thead><tr><th>October 2026</th><th>Median price</th><th>vs. Oct 2025</th><th>Closed sales</th><th>vs. Oct 2025</th><th>Active listings</th><th>Days to contract</th><th>% of list price</th><th>Cash sales</th></tr></thead>
+      <thead><tr id="thead"></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
   </div>
-  <p class="note">Median days from listing to contract; median percentage of original list price received. Source: MIAMI REALTORS® + RWorld, October 2026 statistics, released November 16, 2026.</p>
+  <!-- MONTHLY -->
+  <p class="note" data-en="Median days from listing to contract; median percentage of original list price received. Source: MIAMI REALTORS® + RWorld, October 2026 statistics, released November 16, 2026. November figures are published in the second half of December; this page will be updated then." data-es="Mediana de días desde que se publica hasta que entra en contrato; mediana del porcentaje del precio de lista original que se recibió. Fuente: MIAMI REALTORS® + RWorld, estadísticas de octubre 2026, publicadas el 16 de noviembre de 2026. Las cifras de noviembre se publican en la segunda mitad de diciembre; esta página se actualizará entonces.">Median days from listing to contract; median percentage of original list price received. Source: MIAMI REALTORS® + RWorld, October 2026 statistics, released November 16, 2026. November figures are published in the second half of December; this page will be updated then.</p>
 </div>
 </section>
 
 <section class="band cta">
 <div class="wrap">
-  <h2>Thinking about buying or selling?</h2>
-  <p>Every neighborhood moves differently from the county average. I'll walk you through the numbers for your street, your building and your budget, in English, Spanish or French.</p>
-  <p><a href="/#contact">Contact Mariana</a></p>
+  <h2 data-en="Thinking about buying or selling?" data-es="¿Pensando en comprar o vender?">Thinking about buying or selling?</h2>
+  <p data-en="Every neighborhood moves differently from the county average. I'll walk you through the numbers for your street, your building and your budget, in English, Spanish or French." data-es="Cada vecindario se mueve distinto al promedio del condado. Te explico los números de tu calle, tu edificio y tu presupuesto, en español, inglés o francés.">Every neighborhood moves differently from the county average. I'll walk you through the numbers for your street, your building and your budget, in English, Spanish or French.</p>
+  <div class="acts">
+    <a class="wa" id="wa" href="https://wa.me/15619215752" target="_blank" rel="noopener" data-en="Message me on WhatsApp" data-es="Escríbeme por WhatsApp">Message me on WhatsApp</a>
+    <a href="tel:+15613062414" data-en="Call 561-306-2414" data-es="Llamar 561-306-2414">Call 561-306-2414</a>
+    <a href="closing-costs.html" data-en="Estimate closing costs" data-es="Calcula los gastos de cierre">Estimate closing costs</a>
+  </div>
+  <p class="who">Mariana Carnevali, PA · United Realty Group · English · Español · Français</p>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
-  <h3>Sources</h3>
+  <h3 data-en="Sources" data-es="Fuentes">Sources</h3>
+  <!-- MONTHLY -->
   <ul class="src">
     <li><a href="https://www.miamirealtors.com/2026/11/16/miami-dade-home-sales-continue-to-outpace-last-year/">MIAMI REALTORS® + RWorld: Miami-Dade, October 2026</a></li>
     <li><a href="https://www.miamirealtors.com/2026/11/16/broward-real-estate-market-shows-resilience-through-october/">MIAMI REALTORS® + RWorld: Broward, October 2026</a></li>
     <li><a href="https://www.miamirealtors.com/2026/11/16/palm-beach-county-condo-sales-post-year-over-year-increase/">MIAMI REALTORS® + RWorld: Palm Beach, October 2026</a></li>
-    <li><a href="https://www.globenewswire.com/news-release/2026/11/25/3410486/0/en/mortgage-rates-dip-to-7-21.html">Freddie Mac Primary Mortgage Market Survey, November 25, 2026</a></li>
-    <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve FOMC calendar and statements</a></li>
+    <li><a href="https://www.freddiemac.com/pmms">Freddie Mac Primary Mortgage Market Survey, December 10, 2026</a></li>
+    <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">Federal Reserve: FOMC statement, December 9, 2026</a></li>
+    <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve: FOMC meeting calendar</a></li>
   </ul>
-  <p class="src">Statistics may vary depending on reporting dates. Information is believed reliable but not guaranteed. Not financial advice.</p>
+  <p class="disc" data-en="Mariana Carnevali, PA, licensed real estate sales associate with United Realty Group. Statistics may vary depending on reporting dates. Information is believed reliable but not guaranteed. Not financial advice. Equal Housing Opportunity." data-es="Mariana Carnevali, PA, asociada de ventas de bienes raíces licenciada con United Realty Group. Las estadísticas pueden variar según la fecha de publicación. Información considerada confiable pero no garantizada. No es asesoría financiera. Igualdad de oportunidades en la vivienda (Equal Housing Opportunity).">Mariana Carnevali, PA, licensed real estate sales associate with United Realty Group. Statistics may vary depending on reporting dates. Information is believed reliable but not guaranteed. Not financial advice. Equal Housing Opportunity.</p>
 </div>
 </section>
 
 <script>
 {
+/* ===== MONTHLY DATA ===== */
 const D=[
- {c:"Miami-Dade",t:"Single-family",k:"s",med:706000,medc:3.52,sales:782,salesc:-11.8,act:4739,actc:-13.81,ms:5.4,dtc:42,dtcp:50,pct:96,cash:25.8},
- {c:"Miami-Dade",t:"Condo / townhome",k:"c",med:397500,medc:-0.63,sales:907,salesc:-9.57,act:11989,actc:-5.30,ms:12.7,dtc:70,dtcp:72,pct:94,cash:48.4},
- {c:"Broward",t:"Single-family",k:"s",med:610000,medc:-0.20,sales:892,salesc:-13.9,act:4467,actc:-16.72,ms:4.4,dtc:41,dtcp:55,pct:96,cash:25.4},
- {c:"Broward",t:"Condo / townhome",k:"c",med:240300,medc:-7.22,sales:858,salesc:-11.91,act:9814,actc:-11.03,ms:10.6,dtc:65,dtcp:77,pct:92,cash:52.7},
- {c:"Palm Beach",t:"Single-family",k:"s",med:682500,medc:6.14,sales:1080,salesc:-13.9,act:4801,actc:-16.79,ms:3.9,dtc:37,dtcp:51,pct:94,cash:45.9},
- {c:"Palm Beach",t:"Condo / townhome",k:"c",med:300000,medc:-4.76,sales:772,salesc:0.52,act:6139,actc:-13.96,ms:7.1,dtc:53,dtcp:72,pct:93,cash:59.7}
+ {c:"Miami-Dade",k:"s",med:706000,medc:3.52,sales:782,salesc:-11.8,act:4739,actc:-13.81,ms:5.4,dtc:42,dtcp:50,pct:96,cash:25.8},
+ {c:"Miami-Dade",k:"c",med:397500,medc:-0.63,sales:907,salesc:-9.57,act:11989,actc:-5.30,ms:12.7,dtc:70,dtcp:72,pct:94,cash:48.4},
+ {c:"Broward",k:"s",med:610000,medc:-0.20,sales:892,salesc:-13.9,act:4467,actc:-16.72,ms:4.4,dtc:41,dtcp:55,pct:96,cash:25.4},
+ {c:"Broward",k:"c",med:240300,medc:-7.22,sales:858,salesc:-11.91,act:9814,actc:-11.03,ms:10.6,dtc:65,dtcp:77,pct:92,cash:52.7},
+ {c:"Palm Beach",k:"s",med:682500,medc:6.14,sales:1080,salesc:-13.9,act:4801,actc:-16.79,ms:3.9,dtc:37,dtcp:51,pct:94,cash:45.9},
+ {c:"Palm Beach",k:"c",med:300000,medc:-4.76,sales:772,salesc:0.52,act:6139,actc:-13.96,ms:7.1,dtc:53,dtcp:72,pct:93,cash:59.7}
 ];
-const MAX=13;
+const MONTH={en:"October 2026",es:"Octubre 2026"}, PREV={en:"Oct 2025",es:"oct. 2025"};
+const RATES=[
+ {v:"7.23%",en:"30-yr fixed average, Freddie Mac, Dec 10. <em>Up from 6.22%</em> a year ago.",es:"Fija a 30 años, promedio Freddie Mac, 10 de dic. <em>Hace un año: 6.22%</em>."},
+ {v:"6.51%",en:"15-yr fixed average, Freddie Mac, Dec 10. <em>Up from 5.54%</em> a year ago.",es:"Fija a 15 años, promedio Freddie Mac, 10 de dic. <em>Hace un año: 5.54%</em>."},
+ {v:"4.00–4.25%",en:"Fed funds target range after the <em>Dec 9 hike</em>.",es:"Rango objetivo de la Fed tras el <em>alza del 9 de dic</em>."},
+ {v:"Jan 26–27",ves:"26–27 ene",en:"Next Fed decision, the first meeting of 2027.",es:"Próxima decisión de la Fed, primera reunión de 2027."}
+];
+const BLURB={
+ "Miami-Dade":{en:"Single-family prices kept rising and homes went under contract faster than last year. Sales dipped in October, but year-to-date sales are still up about 4%. Condo inventory is falling but remains high.",
+               es:"El precio de las casas siguió subiendo y se vendieron más rápido que el año pasado. Las ventas bajaron en octubre, pero en lo que va de año siguen arriba cerca de 4%. El inventario de condos baja, pero sigue alto."},
+ "Broward":{en:"House prices are flat and the inventory of homes for sale dropped 17%, so well-priced houses are moving faster. Condo prices softened about 7%, giving condo buyers room to negotiate.",
+            es:"El precio de las casas se mantiene y el inventario a la venta bajó 17%, así que las casas bien puestas de precio se venden más rápido. Los condos bajaron cerca de 7%, lo que le da al comprador espacio para negociar."},
+ "Palm Beach":{en:"The tightest single-family market of the three, with prices up 6% and under four months of supply. Condo sales rose slightly year over year, and more than half of all purchases were cash.",
+               es:"El mercado de casas más ajustado de los tres: precios arriba 6% y menos de cuatro meses de inventario. Las ventas de condos subieron un poco frente al año pasado, y más de la mitad de las compras fueron de contado."}
+};
+/* ===== END MONTHLY DATA ===== */
+
+const T={
+ en:{s:"Single-family",c:"Condo / townhome",mo:"mo",seller:"Seller's market",bal:"Balanced",buyer:"Buyer's market",houses:"Houses",condos:"Condos",sfm:"Single-family median",cm:"Condo median",hd:"Houses: days to contract",cd:"Condos: days to contract",was:"was",
+     th:[MONTH.en,"Median price","vs. "+PREV.en,"Closed sales","vs. "+PREV.en,"Active listings","Days to contract","% of list price","Cash sales"]},
+ es:{s:"Casas unifamiliares",c:"Condos / townhouses",mo:"meses",seller:"Mercado de vendedores",bal:"Balanceado",buyer:"Mercado de compradores",houses:"Casas",condos:"Condos",sfm:"Mediana casas",cm:"Mediana condos",hd:"Casas: días hasta contrato",cd:"Condos: días hasta contrato",was:"antes",
+     th:[MONTH.es,"Precio mediano","vs. "+PREV.es,"Ventas cerradas","vs. "+PREV.es,"Propiedades activas","Días hasta contrato","% del precio de lista","Compras de contado"]}
+};
+const MAX=13, counties=["Miami-Dade","Broward","Palm Beach"];
 const $=n=>"$"+n.toLocaleString("en-US");
 const pc=v=>`<span class="${v>=0?'up':'dn'}">${v>0?'+':''}${v.toFixed(1)}%</span>`;
-const zone=m=>m<6?["s","Seller's market"]:m<=9?["m","Balanced"]:["b","Buyer's market"];
-document.getElementById("rows").innerHTML=D.map(d=>`<div class="row"><div class="lab">${d.c}<small>${d.t}</small></div><div class="track"><div class="bar ${d.k=='c'?'c':''}" style="width:${(d.ms/MAX*100).toFixed(1)}%"></div></div><div class="val">${d.ms} mo</div></div>`).join("");
-document.getElementById("ticks").innerHTML=[0,3,6,9,12].map(v=>`<span style="left:${(v/MAX*100).toFixed(2)}%">${v}</span>`).join("");
-const counties=["Miami-Dade","Broward","Palm Beach"];
-const blurb={
- "Miami-Dade":"Single-family prices kept rising and homes went under contract faster than last year. Sales dipped in October, but year-to-date sales are still up about 4%. Condo inventory is falling but remains high.",
- "Broward":"House prices are flat and the inventory of homes for sale dropped 17%, so well-priced houses are moving faster. Condo prices softened about 7%, giving condo buyers room to negotiate.",
- "Palm Beach":"The tightest single-family market of the three, with prices up 6% and under four months of supply. Condo sales rose slightly year over year, and more than half of all purchases were cash."
-};
-document.getElementById("cards").innerHTML=counties.map(c=>{const [s,k]=D.filter(d=>d.c==c);const zs=zone(s.ms),zk=zone(k.ms);return `<div class="card"><h3>${c}</h3><span class="tag ${zs[0]}">Houses: ${zs[1]}</span><span class="tag ${zk[0]}">Condos: ${zk[1]}</span><dl class="kv"><dt>Single-family median</dt><dd>${$(s.med)} ${pc(s.medc)}</dd><dt>Condo median</dt><dd>${$(k.med)} ${pc(k.medc)}</dd><dt>Houses: days to contract</dt><dd>${s.dtc} (was ${s.dtcp})</dd><dt>Condos: days to contract</dt><dd>${k.dtc} (was ${k.dtcp})</dd></dl><p class="note" style="margin-top:12px">${blurb[c]}</p></div>`}).join("");
-document.getElementById("tbody").innerHTML=counties.map(c=>`<tr class="grp"><td colspan="9">${c}</td></tr>`+D.filter(d=>d.c==c).map(d=>`<tr><td>${d.t}</td><td>${$(d.med)}</td><td>${pc(d.medc)}</td><td>${d.sales.toLocaleString("en-US")}</td><td>${pc(d.salesc)}</td><td>${d.act.toLocaleString("en-US")}</td><td>${d.dtc}</td><td>${d.pct}%</td><td>${d.cash}%</td></tr>`).join("")).join("");
+function render(l){
+ const t=T[l];
+ const zone=m=>m<6?["s",t.seller]:m<=9?["m",t.bal]:["b",t.buyer];
+ const typ=d=>d.k=="s"?t.s:t.c;
+ document.getElementById("rates").innerHTML=RATES.map(r=>`<div class="rate"><b>${l=="es"&&r.ves?r.ves:r.v}</b><span>${r[l]}</span></div>`).join("");
+ document.getElementById("rows").innerHTML=D.map(d=>`<div class="row"><div class="lab">${d.c}<small>${typ(d)}</small></div><div class="track"><div class="bar ${d.k=='c'?'c':''}" style="width:${(d.ms/MAX*100).toFixed(1)}%"></div></div><div class="val">${d.ms} ${t.mo}</div></div>`).join("");
+ document.getElementById("ticks").innerHTML=[0,3,6,9,12].map(v=>`<span style="left:${(v/MAX*100).toFixed(2)}%">${v}</span>`).join("");
+ document.getElementById("cards").innerHTML=counties.map(c=>{const [s,k]=D.filter(d=>d.c==c);const zs=zone(s.ms),zk=zone(k.ms);return `<div class="card"><h3>${c}</h3><span class="tag ${zs[0]}">${t.houses}: ${zs[1]}</span><span class="tag ${zk[0]}">${t.condos}: ${zk[1]}</span><dl class="kv"><dt>${t.sfm}</dt><dd>${$(s.med)} ${pc(s.medc)}</dd><dt>${t.cm}</dt><dd>${$(k.med)} ${pc(k.medc)}</dd><dt>${t.hd}</dt><dd>${s.dtc} (${t.was} ${s.dtcp})</dd><dt>${t.cd}</dt><dd>${k.dtc} (${t.was} ${k.dtcp})</dd></dl><p class="note" style="margin-top:12px">${BLURB[c][l]}</p></div>`}).join("");
+ document.getElementById("thead").innerHTML=t.th.map(h=>`<th>${h}</th>`).join("");
+ document.getElementById("tbody").innerHTML=counties.map(c=>`<tr class="grp"><td colspan="9">${c}</td></tr>`+D.filter(d=>d.c==c).map(d=>`<tr><td>${typ(d)}</td><td>${$(d.med)}</td><td>${pc(d.medc)}</td><td>${d.sales.toLocaleString("en-US")}</td><td>${pc(d.salesc)}</td><td>${d.act.toLocaleString("en-US")}</td><td>${d.dtc}</td><td>${d.pct}%</td><td>${d.cash}%</td></tr>`).join("")).join("");
+}
+const WA={en:"Hi Mariana, I saw your Tri-County market report.",es:"Hola Mariana, vi tu reporte de mercado del Tri-County."};
+function setLang(l){
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[l]});
+ document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
+ document.getElementById('l-es').setAttribute('aria-pressed',l==='es');
+ document.getElementById('wa').href='https://wa.me/15619215752?text='+encodeURIComponent(WA[l]);
+ render(l);
+ try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('l-en').onclick=()=>setLang('en');
+document.getElementById('l-es').onclick=()=>setLang('es');
+let l0='en';
+const q=new URLSearchParams(location.search).get('lang');
+try{const s=localStorage.getItem('lang');if(s==='es'||s==='en')l0=s;else if((navigator.language||'').toLowerCase().startsWith('es'))l0='es'}catch(e){}
+if(q==='es'||q==='en')l0=q;
+setLang(l0);
 }
 </script>
 
